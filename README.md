@@ -1,97 +1,150 @@
-# Mega Drive Bible (SGDK)
+# The Bible for Mega Drive / Genesis
 
-## Screenshots / Capturas de Tela
+*[Português](#português)*
 
-| Splash screen / Tela inicial | Book selection / Seleção de livro |
+The whole Bible on a Sega Mega Drive / Genesis cartridge, in two ROMs:
+
+| ROM | Text | Interface |
+| --- | --- | --- |
+| `bible-kjv.bin` | King James Version | English |
+| `biblia-acf.bin` | Almeida Corrigida Fiel (ACF) | Portuguese |
+
+| Start | Chapters, with a picture for each book |
 | --- | --- |
-| <img src="screenshots/screenshot-01.png" alt="King James Bible splash screen" width="360"> | <img src="screenshots/screenshot-02.png" alt="Scrollable book selection screen" width="360"> |
-| Tela inicial da King James Bible Complete Edition. | Lista rolável para selecionar o livro da Bíblia. |
+| <img src="docs/v2/en-home.png" alt="Start" width="400"> | <img src="docs/v2/en-chapters.png" alt="Chapters, with a picture for each book" width="400"> |
 
-| Chapter selection / Seleção de capítulo | Reading mode / Modo de leitura |
+| Reading | Search, with word suggestions |
 | --- | --- |
-| <img src="screenshots/screenshot-03.png" alt="Chapter selection grid for Luke" width="360"> | <img src="screenshots/screenshot-04.png" alt="Reading mode showing Luke 11" width="360"> |
-| Grade de capítulos do livro selecionado. | Modo de leitura com texto quebrado em linhas e rolagem vertical. |
+| <img src="docs/v2/en-reading.png" alt="Reading" width="400"> | <img src="docs/v2/en-search.png" alt="Search, with word suggestions" width="400"> |
 
-## English
+| Search results |
+| --- |
+| <img src="docs/v2/en-results.png" alt="Search results" width="400"> |
 
-Homebrew Sega Mega Drive / Genesis project that lets you browse and read Bible books and chapters directly on the console.
 
 ### Features
 
-- book selection screen with scrolling list
-- chapter selection grid
-- in-game reading mode with wrapped text and vertical scrolling
-- splash screen and custom UI palette
-
-### Requirements
-
-- [SGDK](https://github.com/Stephane-D/SGDK) installed locally
-- Mega Drive toolchain available under `$HOME/SGDK`
-
-### Build
-
-```bash
-make
-```
-
-This generates `bible.bin` from the project sources.
+- All 66 books, with a full-screen picture for each one, shown darkened behind the text while you read.
+- Proportional font with thick strokes, drawn for old TVs, and margins that keep everything inside the visible area.
+- Search the whole Bible: every word you type must be in the verse, words are suggested as you type, and accents do not matter.
+- Up to 40 bookmarks. They and the last place you read are kept in battery-backed memory (SRAM).
+- Each ROM fits in 4 MB, with no bank switching.
 
 ### Controls
 
-- `UP/DOWN`: select book
-- `A` or `START`: open chapters or confirm
-- `B`: go back
-- `C`: return to books from reading mode
+| Button | While reading |
+| --- | --- |
+| Up / Down | previous or next verse |
+| Left / Right | page; at the end, changes chapter |
+| A | marks or unmarks the verse |
+| B | back |
+| C | next chapter (on a 6-button pad, X and Z go to the previous and next one) |
+| Start | back to the start |
 
-### Project Structure
+The bar at the bottom of each screen says what the buttons do there.
 
-- `main.c`: UI, navigation, and rendering logic
-- `bible_data.c` / `bible_data.h`: Bible data tables
-- `res/`: visual assets and SGDK resource definitions
-- `tools/`: helper scripts used during content preparation
+### What was tested
 
-### License
-
-No license file is currently included.
-
-## Português
-
-Projeto homebrew para Sega Mega Drive / Genesis que permite navegar e ler livros e capítulos da Bíblia diretamente no console.
-
-### Funcionalidades
-
-- tela de seleção de livros com lista rolável
-- grade de seleção de capítulos
-- modo de leitura com quebra de texto e rolagem vertical
-- splash screen e paleta visual personalizada
-
-### Requisitos
-
-- [SGDK](https://github.com/Stephane-D/SGDK) instalado localmente
-- toolchain do Mega Drive disponível em `$HOME/SGDK`
+Every screen of both ROMs was checked in Genesis Plus GX, including saving and loading the bookmarks. The English ROM was also started in
+Mednafen. **It has not been tested on a real console yet.** To keep the bookmarks, the cartridge needs save memory.
 
 ### Build
 
+You need [SGDK](https://github.com/Stephane-D/SGDK) 2.x with an `m68k-elf` GCC, in `~/SGDK` or in the folder given by `GDK`, and Python 3.
+
 ```bash
-make
+./build.sh
 ```
 
-Isso gera `bible.bin` a partir do código-fonte do projeto.
+`./build.sh en` or `./build.sh pt` builds only one ROM. `./build.sh pics` also converts the pictures in `art/` again (needs Pillow, NumPy
+and Java).
+
+`python3 tools/check_text.py` reads the packed text and the search index back and compares all of it with the source.
+`tools/emu_test.py` presses buttons in a libretro core and saves screenshots.
+
+### Folders
+
+- `src/`, `inc/`: the program, in C
+- `art/`: the pictures; `res/pics/`: the same ones converted to tiles
+- `tools/`: text, font and picture converters, and the tests
+- `king_james_bible.txt`, `acf_clean.json`: the texts
+
+### Version 1
+
+<img src="docs/v1/screenshot-02.png" alt="Version 1, books" width="260"> <img src="docs/v1/screenshot-04.png" alt="Version 1, reading" width="260">
+
+The first version had a 4.85 MB ROM, more than the console can address without extra hardware. It is still in the Git history.
+
+No license file is included.
+
+© Eliel 2026
+
+---
+
+## Português
+
+A Bíblia inteira num cartucho de Mega Drive, em duas ROMs:
+
+| ROM | Texto | Interface |
+| --- | --- | --- |
+| `biblia-acf.bin` | Almeida Corrigida Fiel (ACF) | português |
+| `bible-kjv.bin` | King James Version | inglês |
+
+| Início | Livros |
+| --- | --- |
+| <img src="docs/v2/pt-home.png" alt="Início" width="400"> | <img src="docs/v2/pt-books.png" alt="Livros" width="400"> |
+
+| Capítulos, com uma imagem para cada livro | Leitura, com versículo marcado |
+| --- | --- |
+| <img src="docs/v2/pt-chapters.png" alt="Capítulos, com uma imagem para cada livro" width="400"> | <img src="docs/v2/pt-reading.png" alt="Leitura, com versículo marcado" width="400"> |
+
+| Resultado da pesquisa | Sobre e controles |
+| --- | --- |
+| <img src="docs/v2/pt-results.png" alt="Resultado da pesquisa" width="400"> | <img src="docs/v2/pt-about.png" alt="Sobre e controles" width="400"> |
+
+
+### O que tem
+
+- Os 66 livros, cada um com uma imagem de tela cheia, que fica escurecida atrás do texto durante a leitura.
+- Letra proporcional de traço grosso, desenhada para TV de tubo, e margens que mantêm tudo dentro da área visível.
+- Pesquisa na Bíblia inteira: todas as palavras digitadas precisam estar no versículo, há sugestões enquanto você digita e os acentos não
+  fazem diferença.
+- Até 40 marcadores. Eles e o último ponto de leitura ficam guardados na memória com bateria (SRAM).
+- Cada ROM cabe em 4 MB, sem troca de bancos.
 
 ### Controles
 
-- `UP/DOWN`: selecionar livro
-- `A` ou `START`: abrir capítulos ou confirmar
-- `B`: voltar
-- `C`: voltar para a lista de livros a partir da leitura
+| Botão | Na leitura |
+| --- | --- |
+| Cima / Baixo | versículo anterior ou seguinte |
+| Esquerda / Direita | página; no fim, muda de capítulo |
+| A | marca ou desmarca o versículo |
+| B | voltar |
+| C | próximo capítulo (no controle de 6 botões, X e Z vão ao anterior e ao próximo) |
+| Start | volta ao início |
 
-### Estrutura do Projeto
+A barra embaixo de cada tela diz o que os botões fazem ali.
 
-- `main.c`: lógica de UI, navegação e renderização
-- `bible_data.c` / `bible_data.h`: tabelas de dados bíblicos
-- `res/`: assets visuais e definições de recursos do SGDK
-- `tools/`: scripts auxiliares usados na preparação do conteúdo
+### O que foi testado
 
-### Licença
+Todas as telas das duas ROMs foram conferidas no Genesis Plus GX, incluindo gravar e ler os marcadores. A ROM em inglês também foi aberta no
+Mednafen. **Ainda não foi testada num console de verdade.** Para guardar os marcadores, o cartucho precisa ter memória de gravação.
 
-Ainda não há arquivo de licença incluído.
+### Compilar
+
+É preciso o [SGDK](https://github.com/Stephane-D/SGDK) 2.x com um GCC `m68k-elf`, em `~/SGDK` ou na pasta indicada por `GDK`, e Python 3.
+
+```bash
+./build.sh
+```
+
+`./build.sh en` ou `./build.sh pt` gera só uma das ROMs. `./build.sh pics` também converte de novo as imagens de `art/` (precisa de Pillow,
+NumPy e Java).
+
+### Versão 1
+
+A primeira versão tinha uma ROM de 4,85 MB, mais do que o console consegue acessar sem hardware extra. Ela continua no histórico do Git.
+
+Ainda não há arquivo de licença.
+
+© Eliel 2026

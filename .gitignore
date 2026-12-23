@@ -1,10 +1,12 @@
-# Build artifacts
-*.o
-*.elf
-*.ram
-build.log
-
-# SGDK generated resource files
-res/resources.s
-res/resources.h
-res/resources.o
+# built by build.sh
+out/
+res/text-en/
+res/text-pt/
+inc/font.h
+bible-kjv.bin
+biblia-acf.bin
+# tests
+work/
+__pycache__/
+*.srm
+.DS_Store
